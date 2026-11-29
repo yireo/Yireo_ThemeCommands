@@ -44,8 +44,14 @@ class ThemePathCommand extends Command
      */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
-        $theme = 'frontend/'.$input->getArgument('theme');
-        $path = (string)$this->componentRegistrar->getPath(ComponentRegistrar::THEME, $theme);
+        $themeName = (string)$input->getArgument('theme');
+        $path = (string)$this->componentRegistrar->getPath(ComponentRegistrar::THEME, 'frontend/' . $themeName);
+        if ($path === '') {
+            $output->writeln('<error>Unknown theme: ' . OutputSanitizer::sanitize($themeName) . '</error>');
+
+            return Command::FAILURE;
+        }
+
         $output->writeln(OutputSanitizer::sanitize($path));
 
         return Command::SUCCESS;
