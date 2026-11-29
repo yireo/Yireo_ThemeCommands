@@ -37,7 +37,7 @@ class ThemeListCommand extends Command
     {
         $this->setName('theme:list');
         $this->setDescription('Show all available themes');
-        $this->addOption('json', null, InputOption::VALUE_OPTIONAL, 'Output as JSON');
+        $this->addOption('json', null, InputOption::VALUE_NONE, 'Output as JSON');
         $this->addOption('type', null, InputOption::VALUE_OPTIONAL, 'Theme type (hyva, luma)');
         parent::configure();
     }
@@ -59,12 +59,10 @@ class ThemeListCommand extends Command
             $themes = array_filter($themes, fn(Theme $theme) => $this->getThemeType($theme) === $selectedThemeType);
         }
 
-        $json = $input->getOption('json');
-        if ((bool)$json) {
+        if ((bool)$input->getOption('json')) {
             $this->renderJson($output, $themes);
             return Command::SUCCESS;
         }
-
 
         $this->renderTable($output, $themes);
 
