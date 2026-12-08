@@ -6,6 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 08 December 2026
+### Fixed
+- `theme:list --json` rendered a table instead of JSON when the option was given without a value (`--json=1` is no longer accepted)
+- `theme:path` printed an empty line instead of failing with an error for an unknown theme
+
 ## [1.4.0] - 26 November 2026
 ### Added
 - `theme:list` shows whether a theme is active in a store, plus its type and parent ID
