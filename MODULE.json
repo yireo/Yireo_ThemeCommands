@@ -15,9 +15,9 @@
     "components": [],
     "config": [],
     "tests": {
-        "unit": 79,
+        "unit": 47,
         "integration": 26,
-        "functional": 10
+        "functional": 0
     },
     "module_name": "Yireo_ThemeCommands",
     "composer_name": "yireo/magento2-theme-commands",
