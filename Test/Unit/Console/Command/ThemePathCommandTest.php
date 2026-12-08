@@ -21,7 +21,7 @@ class ThemePathCommandTest extends TestCase
         $tester = $this->execute($componentRegistrar, 'Magento/luma');
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode());
-        $this->assertSame('/var/www/html/vendor/magento/theme-frontend-luma', trim($tester->getDisplay()));
+        $this->assertSame('/var/www/html/vendor/magento/theme-frontend-luma', trim($tester->getDisplay(), " \f\n\r\t\v\x00"));
     }
 
     public function testUnknownThemeIsRejected(): void

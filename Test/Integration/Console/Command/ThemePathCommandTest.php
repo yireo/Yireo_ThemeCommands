@@ -27,7 +27,7 @@ class ThemePathCommandTest extends TestCase
         $tester = $this->execute('Magento/luma');
 
         $this->assertSame(Command::SUCCESS, $tester->getStatusCode(), $tester->getDisplay());
-        $path = trim($tester->getDisplay());
+        $path = trim($tester->getDisplay(), " \f\n\r\t\v\x00");
         $this->assertDirectoryExists($path);
         $this->assertFileExists($path . '/theme.xml');
     }
